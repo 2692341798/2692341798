@@ -6,15 +6,20 @@ I build backend systems and AI agents, and I spend most of my time on the parts 
 
 ### Currently building
 
-**[souflow](https://github.com/DikkooXie/souflow) — a workbench that runs coding agents on a project** · core developer · TypeScript, Node 22, SQLite
+**FoodMind — local-first household cooking planner** · independent personal project · React, TypeScript, Python/FastAPI, SQLite, OR-Tools CP-SAT
 
-You give it one request. It writes the plan, breaks it into GitHub issues, and has local Codex sessions work through them until each has a PR ready for review.
+Built a mobile-first application that turns selected recipes into a resource-constrained cooking plan for one or two people. It is an independent implementation, separate from my earlier FoodMind team project.
 
-- Before any work starts, it checks that the requirements, the plan and the issues all point to the same acceptance criteria. If something is missing, it stops and says what.
-- Two people can't grab the same issue. When two accounts claimed one issue at the same moment, only one got it and the agent ran once.
-- Several Codex sessions share one account and run side by side. An issue that depends on another waits until that patch is approved, then builds on it.
-- A crash loses nothing. After a forced restart it picks up the same batch and the patches waiting for review, and it has handed work from one Mac to another across a dropped connection.
-- 276 commits and 45 test files since November 2026.
+- Model step dependencies, equipment capacities, active work and passive waits; coordinate interleaved cooking, preserve occupied resources during pauses, and replan remaining work as progress changes.
+- Separate planning from execution and persistence. Compute CP-SAT forecasts outside the SQLite write transaction, then recheck authorization, revision and request receipts before committing with a conditional update. In three local synthetic contention trials, a concurrent write went from about 153–198 ms to 0.79–1.23 ms; this is not a production benchmark.
+- Use versioned writes and durable meal receipts to reconcile stock exactly once per confirmed meal; reject stale or unauthorized changes, and verify rollback and concurrent requests.
+- Add local recipe screenshot/text import with editable confirmation, pantry-based recommendations, weekly menus and shopping lists. CI and mobile-browser simulations cover the workflows; real cooking trials remain the next validation step.
+
+**[Souflow](https://github.com/Dikkoo-s-Org/soulflow) — reliable coding-agent coordination** · core developer · TypeScript, Node.js, SQLite
+
+- Built a workbench that turns a request into an acceptance-linked plan and GitHub issues, then coordinates concurrent native Codex sessions in separate workspaces.
+- Prevent duplicate claims and dispatch; gate dependent work on accepted patches, keep durable receipts and checkpoints, and recover after interruption without silently repeating work.
+- Recent work improved native Codex integration, recovery in the original session, and reviewable knowledge reuse with explicit scope and provenance. Use existing professional tools where they already solve the problem rather than rebuilding a full agent platform.
 
 ### Industry experience
 
@@ -27,7 +32,7 @@ You give it one request. It writes the plan, breaks it into GitHub issues, and h
 
 ### Selected engineering work
 
-**[FoodMind cooking planner](https://github.com/foodmind-team/foodmind-intelligence) — constrained planning with an independent verifier**
+**[FoodMind (team project)](https://github.com/foodmind-team/foodmind-intelligence) — constrained planning with an independent verifier**
 
 Owned the cooking-planner feature across the agent, Spring Boot backend, web and Android clients, and AWS staging delivery.
 
@@ -51,7 +56,7 @@ Implemented direct, fanout and topic routing, acknowledgement tracking, and dura
 
 Developing PostgreSQL-backed submissions, idempotent receipts and task leases, with mTLS worker authentication, lease-scoped material access and integrity checks. GNU++17 sandbox experiments and handover/failure-path integration tests support the design.
 
-Status: M0 technical experiments; the complete training product and overall M0 acceptance remain in progress. Not a production deployment.
+Validated snapshot-scoped PostgreSQL backup and recovery against an isolated Worker, including material integrity and rejection of stale leases after recovery. These are local technical acceptance experiments; the full training product and production deployment remain unverified.
 
 ### Open-source and team contributions
 
@@ -62,4 +67,4 @@ Status: M0 technical experiments; the complete training product and overall M0 a
 
 NUS-ISS Graduate Diploma in Systems Analysis · B.Eng. Software Engineering, East China University of Technology
 
-C#/.NET · TypeScript · Go · Python · C++ · SQL · PostgreSQL · Redis · RabbitMQ · Docker · GitHub Actions
+C#/.NET · TypeScript · Go · Python/FastAPI · C++ · SQL · SQLite · PostgreSQL · Redis · RabbitMQ · OR-Tools · Docker · GitHub Actions
