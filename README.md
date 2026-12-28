@@ -1,34 +1,41 @@
 ## Hi, I'm Qijun Huang
 
-I build backend systems and AI agents, and I spend most of my time on the parts that keep them honest: checks, failure handling, and clean recovery. Based in Singapore; currently a **Software Engineer Intern at SendOS**.
+**Backend & AI Engineer | Software Engineer Intern at SendOS | Singapore**
+
+I focus on reliable AI-agent systems and backend engineering: structured tool execution, authorization, distributed workflows, concurrency control, observability, and failure recovery. I build systems with explicit contracts, independently verifiable outcomes, and regression coverage.
 
 [LinkedIn](https://www.linkedin.com/in/qijun-huang/) · [Email](mailto:huangqj73@gmail.com)
+
+### Industry experience
+
+**SendOS — Software Engineer Intern (Backend & AI Agent Engineering)** | Singapore
+
+Developing core capabilities within an enterprise agent platform and a customer-facing conversational commerce application.
+
+- **Agent decision workflows:** Designed and implemented core conversational decision logic in C#/.NET, covering open-ended multi-goal intent interpretation, structured outputs, typed tool actions, context preservation, and ambiguity handling. Developed multilingual and multi-intent evaluation cases to validate model behaviour.
+- **Agent reliability and business controls:** Implemented catalogue-grounded reply validation and privacy-conscious guardrails. Integrated programmatic verification and explicit user confirmation for consequential operations; delivered features and regression fixes for cart consistency, delivery eligibility, and conversation recovery through UAT.
+- **Multi-tenant authorization and observability:** Implemented tenant- and user-scoped connector ownership checks and negative-path regression tests. Contributed cross-service request correlation and asynchronous workflow tracing, with local verification.
+- **Enterprise integrations:** Developed a Microsoft 365 connector for Outlook, Teams and OneDrive through Microsoft Graph and OAuth, including token renewal and revoked-access handling. Integrated domain services using OpenAPI-based tool contracts and human approval boundaries.
+- **Mobile and resilience:** Delivered a React Native chat screen with shared web/native conversation logic and web UAT regression coverage. Developed shared interruption recovery, retry handling, stale-response isolation and lifecycle cleanup; native device acceptance remains in progress.
+
+**Stack:** C#/.NET · TypeScript · React Native · Microsoft Graph · OAuth · OpenAPI · Docker
 
 ### Currently building
 
 **FoodMind — local-first household cooking planner** · independent personal project · React, TypeScript, Python/FastAPI, SQLite, OR-Tools CP-SAT
 
-Built a mobile-first application that turns selected recipes into a resource-constrained cooking plan for one or two people. It is an independent implementation, separate from my earlier FoodMind team project.
+Built a mobile-first application that turns selected recipes into a resource-constrained cooking plan for solo and collaborative household cooking. It is an independent implementation, separate from my earlier FoodMind team project.
 
 - Model step dependencies, equipment capacities, active work and passive waits; coordinate interleaved cooking, preserve occupied resources during pauses, and replan remaining work as progress changes.
 - Separate planning from execution and persistence. Compute CP-SAT forecasts outside the SQLite write transaction, then recheck authorization, revision and request receipts before committing with a conditional update. In three local synthetic contention trials, a concurrent write went from about 153–198 ms to 0.79–1.23 ms; this is not a production benchmark.
 - Use versioned writes and durable meal receipts to reconcile stock exactly once per confirmed meal; reject stale or unauthorized changes, and verify rollback and concurrent requests.
-- Add local recipe screenshot/text import with editable confirmation, pantry-based recommendations, weekly menus and shopping lists. CI and mobile-browser simulations cover the workflows; real cooking trials remain the next validation step.
+- Add local recipe screenshot/text import with editable confirmation, pantry-based recommendations, weekly menus and shopping lists. CI and mobile-browser simulations cover the workflows (193 automated tests at the 27 December 2026 milestone); real cooking trials remain the next validation step.
 
 **[Souflow](https://github.com/Dikkoo-s-Org/soulflow) — reliable coding-agent coordination** · core developer · TypeScript, Node.js, SQLite
 
 - Built a workbench that turns a request into an acceptance-linked plan and GitHub issues, then coordinates concurrent native Codex sessions in separate workspaces.
 - Prevent duplicate claims and dispatch; gate dependent work on accepted patches, keep durable receipts and checkpoints, and recover after interruption without silently repeating work.
 - Recent work improved native Codex integration, recovery in the original session, and reviewable knowledge reuse with explicit scope and provenance. Use existing professional tools where they already solve the problem rather than rebuilding a full agent platform.
-
-### Industry experience
-
-**SendOS — backend and AI-agent engineering**
-
-- Built the part of an AI ordering assistant that works out what the customer wants (C#/.NET). The old version matched keywords to drop each message into one of eight fixed categories. In mine, the model lists everything the customer asked for, keeps conditions from earlier in the chat and notes what is still unclear, inside the model call it already makes to pick tools, so it costs no extra call. Code checks the result before anything runs. My test cases cover mixed requests, changed minds, vague messages, Singlish and Chinese.
-- Made it safe to put in front of customers. Phone numbers, addresses and other personal details are hidden from the model. A reply that names a dish, price or dietary claim the menu data doesn't back up is rewritten or held back. The AI never places, pays for or cancels an order; only the customer's tap does.
-- Let the AI use our own services (brand guidelines, a media library, image generation) the same way it uses a customer's connected apps: each service publishes an OpenAPI description, and anything that changes data needs a person's approval.
-- Earlier: built the Microsoft 365 connector (Outlook, Teams, OneDrive) and features for the React Native mobile app.
 
 ### Selected engineering work
 
